@@ -1,0 +1,14 @@
+{
+  "name": "jaizendra-netizen/spintax-validator",
+  "description": "PHP CLI and library: check spintax in cold email copy for unbalanced braces, empty options, one-option groups and deep nesting, and count the variants.",
+  "type": "project",
+  "license": "MIT",
+  "homepage": "https://www.onegtmlab.dev/glossary/spintax",
+  "keywords": ["spintax", "cold-email", "validator", "outbound", "gtm", "onegtmlab"],
+  "authors": [{"name": "OneGTMLab", "homepage": "https://www.onegtmlab.dev"}],
+  "require": { "php": ">=8.1" },
+  "autoload": { "psr-4": { "OneGTMLab\\SpintaxValidator\\": "src/" } },
+  "bin": ["bin/spintax-validator"],
+  "scripts": { "test": "php tests/run.php" },
+  "support": { "source": "https://github.com/jaizendra-netizen/spintax-validator" }
+}

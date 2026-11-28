@@ -1,0 +1,41 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+
+require __DIR__ . '/../src/SpintaxValidator.php';
+
+use OneGTMLab\SpintaxValidator\SpintaxValidator;
+
+$args = array_slice($argv, 1);
+if (!$args || in_array('-h', $args, true) || in_array('--help', $args, true)) {
+    fwrite(STDERR, "usage: spintax-validator messages.txt [--whole]\nOne message per line; --whole reads the whole file as one message. Exit 1 if any message has an error. More: https://www.onegtmlab.dev/glossary/spintax\n");
+    exit(2);
+}
+$whole = false;
+$file = null;
+foreach ($args as $a) {
+    if ($a === '--whole') {
+        $whole = true;
+    } elseif ($file === null && substr($a, 0, 2) !== '--') {
+        $file = $a;
+    } else {
+        fwrite(STDERR, "error: unexpected argument $a\n");
+        exit(2);
+    }
+}
+if ($file === null) {
+    fwrite(STDERR, "error: no input file given\n");
+    exit(2);
+}
+$text = is_file($file) ? @file_get_contents($file) : false;
+if ($text === false) {
+    fwrite(STDERR, "error: cannot read $file\n");
+    exit(2);
+}
+$results = SpintaxValidator::validateText($text, $whole);
+if (!$results) {
+    fwrite(STDERR, "error: $file has no messages\n");
+    exit(2);
+}
+echo SpintaxValidator::render($results, $whole);
+exit(SpintaxValidator::hasError($results) ? 1 : 0);

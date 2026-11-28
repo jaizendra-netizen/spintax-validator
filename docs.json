@@ -1,0 +1,10 @@
+{
+  "name": "spintax-validator",
+  "description": "PHP CLI and library: checks cold email spintax for unbalanced braces, empty options, single-option groups and deep nesting, and counts the variants.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
